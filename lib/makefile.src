@@ -75,7 +75,7 @@ install: buildlib
 
 # Rebuild the library from all the .o files.
 
-buildshared: $(OBJS)
+buildshared: buildlib $(OBJS)
 	$(CC) ${CFLAGS} ${LDFLAGS} -o $(SHARED) $(OBJS) $(LIBS) -shared -Wl,-soname,$(SONAME)
 	ln -sf $(SHARED) $(LDNAME)
 	ln -sf $(SHARED) $(SONAME)
